@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpsDesk — Service requests</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<main id="auth" class="auth-layout">
+  <section class="auth-intro">
+    <div class="brand"><span class="logo">O</span> OpsDesk</div>
+    <div class="auth-copy"><span class="eyebrow">SERVICE OPERATIONS</span><h1>Keep requests moving.</h1><p>One workspace to report issues, coordinate support and see progress clearly.</p>
+    <div class="intro-board"><div><span class="small-dot"></span><strong>Request received</strong></div><div class="preview-line"></div><div class="preview-line short"></div><div class="intro-pills"><span>Technical</span><span>In progress</span></div></div>
+    </div><span class="intro-footer">OpsDesk · Team workspace</span>
+  </section>
+  <section class="auth-form"><div class="auth-box"><div class="mobile-brand brand"><span class="logo">O</span> OpsDesk</div><h2 id="authHeading">Welcome back</h2><p id="authText">Sign in to your workspace.</p>
+    <form id="loginForm">
+      <label id="nameField" hidden>Full name<input id="name" autocomplete="name" maxlength="80"></label>
+      <label>Email address<input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password"></label>
+      <div class="error" id="authError" role="alert"></div><button id="authSubmit" class="primary" type="submit">Sign in</button>
+    </form><p class="auth-switch"><span id="switchText">New to OpsDesk?</span> <button class="link" id="switchAuth" type="button">Create an account</button></p>
+    <details><summary>Local demo accounts</summary><p>After running the demo seed, sign in as <strong>admin@example.com</strong> or <strong>agent@example.com</strong> with <strong>DemoPass123!</strong>.</p></details>
+  </div></section>
+</main>
+<div id="workspace" class="workspace" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">O</span> OpsDesk</div>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="Workspace navigation"><button class="nav-link active" data-filter="">▤ <span>All requests</span></button><button class="nav-link" data-filter="Open">○ <span>Open</span></button><button class="nav-link" data-filter="In progress">◷ <span>In progress</span></button><button class="nav-link" data-filter="Resolved">✓ <span>Resolved</span></button><button class="nav-link" data-filter="urgent">! <span>Urgent</span></button></nav>
+    <div class="sidebar-bottom"><span class="role-label" id="roleLabel"></span><button class="logout" id="logout">Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">WORKSPACE</span><h1>Service requests</h1></div><div class="profile"><span class="avatar" id="avatar"></span><div><strong id="userName"></strong><small id="userRole"></small></div></div></header>
+    <div class="welcome"><div><h2 id="welcomeTitle">Request overview</h2><p id="welcomeText">Monitor and manage your team's requests.</p></div><button class="primary" id="newTicket">+ New request</button></div>
+    <section aria-label="Request summary" class="stats">
+      <article><div class="metric-label">Total requests <span class="metric-icon neutral">▤</span></div><strong id="total">—</strong><small>Visible to your account</small></article>
+      <article><div class="metric-label">Open <span class="metric-icon blue">○</span></div><strong id="open">—</strong><small>Awaiting action</small></article>
+      <article><div class="metric-label">In progress <span class="metric-icon amber">◷</span></div><strong id="in_progress">—</strong><small>Being worked on</small></article>
+      <article><div class="metric-label">Resolved <span class="metric-icon green">✓</span></div><strong id="resolved">—</strong><small>Completed requests</small></article>
+    </section>
+    <section class="ticket-panel" aria-label="Ticket list">
+      <div class="panel-heading"><div><h2 id="listTitle">All requests</h2><p id="resultCount" aria-live="polite">Loading requests...</p></div><button class="secondary" id="refresh">↻ Refresh</button></div>
+      <div class="filters"><label class="search"><span class="sr-only">Search requests</span><input id="search" placeholder="Search requests…" type="search" maxlength="100"></label><label><span class="sr-only">Status</span><select id="statusFilter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label><label><span class="sr-only">Priority</span><select id="priorityFilter"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Request</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Assignee</th><th scope="col">Updated</th></tr></thead><tbody id="ticketRows"></tbody></table></div>
+      <div id="listError" class="error list-error" role="alert"></div><div class="pagination"><span id="pageInfo"></span><div><button id="prev" class="secondary">Previous</button> <button id="next" class="secondary">Next</button></div></div>
+    </section>
+    <footer>OpsDesk · <a href="/docs" target="_blank" rel="noopener">API documentation</a></footer>
+  </main>
+</div>
+<dialog id="createDialog" aria-labelledby="createHeading"><form id="createForm">
+  <div class="dialog-heading"><div><h2 id="createHeading">New request</h2><p>Describe what needs attention.</p></div><button class="close" type="button" data-close="createDialog" aria-label="Close">×</button></div>
+  <label>Request title<input id="ticketTitle" required minlength="4" maxlength="150" placeholder="e.g. Can't access the shared drive"></label>
+  <div class="form-columns"><label>Category<select id="ticketCategory"><option>Technical</option><option>Access</option><option>Infrastructure</option><option>Other</option></select></label><label>Priority<select id="ticketPriority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></label></div>
+  <label>Description<textarea id="ticketDescription" rows="5" required minlength="8" maxlength="4000" placeholder="Explain the issue and what you need."></textarea></label>
+  <p class="error" id="createError" role="alert"></p><div class="dialog-actions"><button class="secondary" type="button" data-close="createDialog">Cancel</button><button class="primary" type="submit">Create request</button></div>
+</form></dialog>
+<dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-heading"><div><span id="detailId" class="eyebrow"></span><h2 id="detailTitle">Request details</h2></div><button class="close" type="button" data-close="detailDialog" aria-label="Close">×</button></div>
+  <div id="detailMeta" class="detail-meta"></div><p id="detailDescription" class="description"></p>
+  <form id="updateForm" hidden><div class="form-columns"><label>Status<select id="detailStatus"><option>Open</option><option>In progress</option><option>Resolved</option></select></label><label id="assigneeLabel">Assignee<select id="detailAssignee"></select></label></div><button class="secondary" type="submit">Save changes</button></form>
+  <hr><h3>Activity &amp; comments</h3><div id="comments" aria-live="polite"></div><form id="commentForm"><label class="sr-only" for="commentBody">Add a comment</label><textarea id="commentBody" rows="3" required maxlength="2000" placeholder="Write an update…"></textarea><button class="primary" type="submit">Post comment</button></form><p id="detailError" class="error" role="alert"></p>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
